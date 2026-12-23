@@ -1,0 +1,16 @@
+{
+  "name": "aginera-pdf-to-cad",
+  "displayName": "PDF to CAD by Aginera",
+  "version": "0.1.0",
+  "description": "Convert PDF drawings to editable DWG or DXF inside Claude. Works on floor plans, MEP, structural and other construction drawings, from vector PDFs or clean scans. Checking and converting are free; Claude shows the price and asks before any paid download.",
+  "author": {
+    "name": "Aginera (Kamna Ventures LLC)",
+    "email": "support@aginera.ai",
+    "url": "https://aginera.ai"
+  },
+  "homepage": "https://aginera.ai/tools/pdf-to-cad",
+  "license": "MIT",
+  "keywords": ["pdf-to-cad", "pdf-to-dwg", "pdf-to-dxf", "dwg", "dxf", "cad", "autocad", "floor-plan", "construction-drawings", "mep"],
+  "privacyPolicyUrl": "https://aginera.ai/privacy",
+  "icon": ".claude-plugin/icon.png"
+}

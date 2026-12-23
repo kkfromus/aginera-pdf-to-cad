@@ -1,0 +1,13 @@
+{
+  "name": "aginera-cad",
+  "owner": { "name": "Aginera (Kamna Ventures LLC)", "email": "support@aginera.ai" },
+  "metadata": { "description": "PDF to CAD for Claude, by Aginera" },
+  "plugins": [
+    {
+      "name": "aginera-pdf-to-cad",
+      "source": "./claude",
+      "description": "Convert PDF drawings to editable DWG or DXF inside Claude.",
+      "version": "0.1.0"
+    }
+  ]
+}

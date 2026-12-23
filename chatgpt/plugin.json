@@ -1,0 +1,103 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aginera",
+  "version": "1.1.0",
+  "description": "Construction drawing takeoffs and PDF to CAD (DWG and DXF) from your Aginera account.",
+  "author": {
+    "name": "Aginera",
+    "email": "support@aginera.ai",
+    "url": "https://aginera.ai"
+  },
+  "homepage": "https://aginera.ai/tools/chatgpt-app",
+  "license": "MIT",
+  "keywords": [
+    "pdf-to-cad",
+    "pdf-to-dwg",
+    "pdf-to-dxf",
+    "takeoff",
+    "construction-drawings"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Aginera",
+        "shortDescription": "Takeoffs and PDF to DWG/DXF",
+        "longDescription": "Aginera reads construction drawing sets (PDF, DWG, DXF) and returns structured quantity takeoffs: counted fixtures and devices by printed mark, measured conduit, pipe and duct runs, and equipment and panel schedules, each linked back to the sheet it came from.\n\nIt also converts PDF drawings to editable CAD. Ask for a floor plan, MEP sheet or other construction drawing as DWG or DXF. Aginera checks whether the PDF is vector or scanned, converts every sheet, and explains how to check the scale before you use the file. Available formats depend on your Aginera account.\n\nUse it to find your Aginera projects and drawings, read takeoffs you or your team already ran in the Aginera web app, start a new takeoff on an uploaded drawing, review individual line items, and export results to CSV, Excel or JSON.\n\nBuilt for estimators, contractors and engineers in electrical, mechanical, plumbing, fire protection, structural and civil trades. Aginera only accesses projects in the Aginera account you connect. ChatGPT asks before starting a new takeoff; reading existing results does not start any new work. Quantities are extracted by AI and should be reviewed by an estimator before use.",
+        "developerName": "Aginera",
+        "category": "Productivity",
+        "capabilities": [
+          "Convert PDF drawings to DWG or DXF",
+          "Search projects and drawings",
+          "Read existing takeoffs, line items, routes and schedules",
+          "Run a quantity takeoff on a drawing",
+          "Export takeoffs to CSV, Excel or JSON"
+        ],
+        "websiteURL": "https://aginera.ai/agents",
+        "supportURL": "https://aginera.ai/docs/developer/connect-agent",
+        "privacyPolicyURL": "https://aginera.ai/privacy",
+        "termsOfServiceURL": "https://aginera.ai/terms",
+        "defaultPrompt": [
+          "Convert this PDF floor plan to DWG",
+          "Can this scanned drawing be turned into a DXF?",
+          "List the takeoffs in my latest project"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "PDF to DWG",
+              "prompt": "Convert office-floor-plan.pdf in my Duct demo project to DWG.",
+              "tools_triggered": "check_cad_conversion, create_cad_file",
+              "expected_behavior": "Finds the document, reports that it converts, returns a DWG link with its expiry, and asks for one dimension to be checked."
+            },
+            {
+              "description": "PDF to DXF",
+              "prompt": "I need office-floor-plan.pdf as a DXF for Fusion.",
+              "tools_triggered": "check_cad_conversion, create_cad_file",
+              "expected_behavior": "Returns a DXF link and explains the scale check."
+            },
+            {
+              "description": "Check only",
+              "prompt": "Can office-floor-plan.pdf be turned into CAD? Don't convert it yet.",
+              "tools_triggered": "check_cad_conversion",
+              "expected_behavior": "Reports whether it converts, the sheet count and the formats. Creates no file."
+            },
+            {
+              "description": "Upload from computer",
+              "prompt": "I have a PDF plan on my computer that I want in AutoCAD.",
+              "tools_triggered": "get_upload_link",
+              "expected_behavior": "Gives an upload link and asks for the drawing."
+            },
+            {
+              "description": "Find drawings",
+              "prompt": "Which drawings are in my Duct demo project?",
+              "tools_triggered": "search_projects, list_documents",
+              "expected_behavior": "Lists the documents in the project. Changes nothing."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Opposite conversion",
+              "prompt": "Turn my DWG into a PDF."
+            },
+            {
+              "description": "Document that is not a drawing",
+              "prompt": "Convert this PDF contract to Word."
+            },
+            {
+              "description": "General CAD question",
+              "prompt": "What is the AutoCAD shortcut for the trim command?"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Adds a PDF to CAD skill that checks the drawing, converts it to DWG or DXF, and walks the user through a scale check."
+      }
+    }
+  }
+}
